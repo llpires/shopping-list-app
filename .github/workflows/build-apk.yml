@@ -27,6 +27,11 @@ jobs:
       with:
         node-version: '20'
 
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.10.2'
+
     - name: Install frontend dependencies
       run: npm install
 
@@ -59,8 +64,6 @@ jobs:
     - name: Build Release APK
       working-directory: ./android-studio-project
       run: |
-        # Use gradle from Android SDK
-        $ANDROID_HOME/cmdline-tools/latest/bin/gradle wrapper --gradle-version 8.10.2
         chmod +x gradlew
         ./gradlew assembleRelease --no-daemon
 

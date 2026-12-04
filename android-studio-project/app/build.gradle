@@ -19,6 +19,15 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            storeFile file('../release.keystore')
+            storePassword 'benchmark123'
+            keyAlias 'benchmark'
+            keyPassword 'benchmark123'
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
@@ -56,13 +65,5 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.activity:activity-ktx:1.8.2'
     implementation 'androidx.webkit:webkit:1.8.0'
-}
-
-signingConfigs {
-    release {
-        storeFile file('release.keystore')
-        storePassword 'benchmark123'
-        keyAlias 'benchmark'
-        keyPassword 'benchmark123'
-    }
+    implementation 'com.google.android.material:material:1.11.0'
 }

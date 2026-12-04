@@ -67,10 +67,11 @@ jobs:
     - name: Build Release APK
       working-directory: ./android-studio-project
       run: |
-        # Generate gradle wrapper using the gradle from setup-gradle action
+        # Use gradle directly to generate wrapper, then use wrapper
         gradle wrapper --gradle-version 8.10.2
+        ls -la gradlew
         chmod +x gradlew
-        ./gradlew assembleRelease --no-daemon
+        ./gradlew assembleRelease --no-daemon --stacktrace
 
     - name: Find APK
       run: |

@@ -12,6 +12,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./shopping-list-app
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -34,25 +37,21 @@ jobs:
       with:
         node-version: '20'
         cache: 'npm'
+        cache-dependency-path: shopping-list-app/package-lock.json
 
     - name: Install frontend dependencies
-      run: |
-        cd /root/shopping-list-app
-        npm ci
+      run: npm ci
 
     - name: Build frontend (PWA)
-      run: |
-        cd /root/shopping-list-app
-        npm run build
+      run: npm run build
 
     - name: Copy PWA assets to Android project
       run: |
         mkdir -p android-studio-project/app/src/main/assets
-        cp -r /root/shopping-list-app/dist/* android-studio-project/app/src/main/assets/
-        # Ensure manifest and icons are copied
-        cp /root/shopping-list-app/public/manifest.webmanifest android-studio-project/app/src/main/assets/
-        cp /root/shopping-list-app/public/pwa-192x192.png android-studio-project/app/src/main/assets/
-        cp /root/shopping-list-app/public/pwa-512x512.png android-studio-project/app/src/main/assets/
+        cp -r dist/* android-studio-project/app/src/main/assets/
+        cp public/manifest.webmanifest android-studio-project/app/src/main/assets/
+        cp public/pwa-192x192.png android-studio-project/app/src/main/assets/
+        cp public/pwa-512x512.png android-studio-project/app/src/main/assets/
 
     - name: Generate keystore for release signing
       run: |

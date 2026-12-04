@@ -58,7 +58,8 @@ jobs:
 
     - name: Setup Gradle wrapper
       working-directory: ./android-studio-project
-      run: gradle wrapper --gradle-version 8.10.2
+      run: |
+        ./gradlew wrapper --gradle-version 8.10.2 || gradle wrapper --gradle-version 8.10.2
 
     - name: Build Release APK
       working-directory: ./android-studio-project

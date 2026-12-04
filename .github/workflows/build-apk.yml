@@ -32,6 +32,9 @@ jobs:
       with:
         gradle-version: '8.10.2'
 
+    - name: Verify Gradle
+      run: gradle --version
+
     - name: Install frontend dependencies
       run: npm install
 

@@ -12,9 +12,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./shopping-list-app
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -33,22 +30,24 @@ jobs:
         cache-dependency-path: shopping-list-app/package-lock.json
 
     - name: Install frontend dependencies
+      working-directory: ./shopping-list-app
       run: npm ci
 
     - name: Build frontend (PWA)
+      working-directory: ./shopping-list-app
       run: npm run build
 
     - name: Copy PWA assets to Android project
       run: |
-        mkdir -p android-studio-project/app/src/main/assets
-        cp -r dist/* android-studio-project/app/src/main/assets/
-        cp public/manifest.webmanifest android-studio-project/app/src/main/assets/
-        cp public/pwa-192x192.png android-studio-project/app/src/main/assets/
-        cp public/pwa-512x512.png android-studio-project/app/src/main/assets/
+        mkdir -p shopping-list-app/android-studio-project/app/src/main/assets
+        cp -r shopping-list-app/dist/* shopping-list-app/android-studio-project/app/src/main/assets/
+        cp shopping-list-app/public/manifest.webmanifest shopping-list-app/android-studio-project/app/src/main/assets/
+        cp shopping-list-app/public/pwa-192x192.png shopping-list-app/android-studio-project/app/src/main/assets/
+        cp shopping-list-app/public/pwa-512x512.png shopping-list-app/android-studio-project/app/src/main/assets/
 
     - name: Generate keystore for release signing
       run: |
-        keytool -genkey -v -keystore android-studio-project/release.keystore \
+        keytool -genkey -v -keystore shopping-list-app/android-studio-project/release.keystore \
           -alias benchmark -keyalg RSA -keysize 2048 -validity 10000 \
           -storepass benchmark123 -keypass benchmark123 \
           -dname "CN=ShoppingList, OU=Dev, O=ShoppingList, L=BR, ST=BR, C=BR"
@@ -62,18 +61,17 @@ jobs:
         yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-34" "build-tools;34.0.0" 2>/dev/null || true
 
     - name: Setup Gradle wrapper
-      run: |
-        cd android-studio-project
-        gradle wrapper --gradle-version 8.10.2
+      working-directory: ./shopping-list-app/android-studio-project
+      run: gradle wrapper --gradle-version 8.10.2
 
     - name: Build Release APK
-      working-directory: ./android-studio-project
+      working-directory: ./shopping-list-app/android-studio-project
       run: ./gradlew assembleRelease --no-daemon
 
     - name: Find APK
       run: |
-        find android-studio-project -name "*.apk" -type f
-        APK_PATH=$(find android-studio-project -name "*.apk" -type f | head -1)
+        find shopping-list-app/android-studio-project -name "*.apk" -type f
+        APK_PATH=$(find shopping-list-app/android-studio-project -name "*.apk" -type f | head -1)
         echo "APK_PATH=$APK_PATH" >> $GITHUB_ENV
 
     - name: Copy APK to root

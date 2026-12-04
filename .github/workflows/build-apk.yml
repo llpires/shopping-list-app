@@ -56,14 +56,12 @@ jobs:
         # Install SDK if needed
         yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-34" "build-tools;34.0.0" 2>/dev/null || true
 
-    - name: Setup Gradle wrapper
-      working-directory: ./android-studio-project
-      run: |
-        ./gradlew wrapper --gradle-version 8.10.2 || gradle wrapper --gradle-version 8.10.2
-
     - name: Build Release APK
       working-directory: ./android-studio-project
-      run: ./gradlew assembleRelease --no-daemon
+      run: |
+        chmod +x gradlew
+        ./gradlew wrapper --gradle-version 8.10.2
+        ./gradlew assembleRelease --no-daemon
 
     - name: Find APK
       run: |

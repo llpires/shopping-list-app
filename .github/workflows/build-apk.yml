@@ -50,6 +50,8 @@ jobs:
         cp public/pwa-512x512.png android-studio-project/app/src/main/assets/
 
     - name: Generate keystore for release signing
+      if: |
+        !hashFiles('android-studio-project/release.keystore') || hashFiles('android-studio-project/release.keystore') == ''
       run: |
         keytool -genkey -v -keystore android-studio-project/release.keystore \
           -alias benchmark -keyalg RSA -keysize 2048 -validity 10000 \

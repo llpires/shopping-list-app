@@ -59,8 +59,9 @@ jobs:
     - name: Build Release APK
       working-directory: ./android-studio-project
       run: |
+        # Use gradle from Android SDK
+        $ANDROID_HOME/cmdline-tools/latest/bin/gradle wrapper --gradle-version 8.10.2
         chmod +x gradlew
-        ./gradlew wrapper --gradle-version 8.10.2
         ./gradlew assembleRelease --no-daemon
 
     - name: Find APK
